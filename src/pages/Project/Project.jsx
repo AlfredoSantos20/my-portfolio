@@ -7,6 +7,24 @@ import '../../../public/assets/styles/global.css';
 
 const allProjects = [
   {
+    title: 'Shanghai Meridian International Trading Co., Ltd.',
+    description:
+      'Shanghai Meridian International Trading Co., Ltd. is a corporate website for a China-based trading company that serves as a commercial partner for businesses importing from China to the Americas. The site features a cinematic hero section with a global trade and shipping port backdrop, multilingual support with a language switcher, dedicated pages for About Us, Services, Products, Gallery, and FAQ, a WhatsApp quick-contact button, and clear call-to-action flows for inquiries. Built with React.js and Tailwind CSS for a fast, modern, and fully responsive design.',
+    tech: [ 'Node js','React js', 'Tanstack', 'Tailwind css'],
+    image: '/assets/images/shanghai-merdian.png',
+    type: 'web',
+    link: 'https://www.meridianexporting.com/',
+  },
+  {
+    title: 'Brightspot Corp.',
+    description:
+      'Brightspot Corp. is a corporate website for a solar energy solutions company established in 2011, specializing in solar-powered products and equipment that bring practical energy solutions to everyday needs. The site features a bold hero section with an animated typewriter headline and solar panel imagery, highlights of the company\'s experience and commitment to quality, a product catalog, about and contact pages, and a request-a-quote flow for lead generation. Built with React.js and Tailwind CSS for a clean, modern, and fully responsive design.',
+    tech: [ 'Node js','React js', 'Tanstack', 'Tailwind css'],
+    image: '/assets/images/brightspot.png',
+    type: 'web',
+    link: 'https://www.brightspot.ph/',
+  },
+  {
     title: 'Fast Cure Medical Supplies Inc.',
     description:
       'Fast Cure Medical Supplies Inc. is a corporate website for a medical supply company providing dependable products and healthcare solutions to hospitals, clinics, healthcare professionals, and organizations. The site features an animated hero section with a typewriter headline and floating info cards, a product catalog with quick-view modals for browsing medical supplies by category, dedicated services and about pages, and a contact form for quote requests. Built with TanStack Start and React for a fast, server-rendered frontend and Tailwind CSS for a clean, modern, and fully responsive design.',
