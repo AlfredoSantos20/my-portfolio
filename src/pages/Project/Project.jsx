@@ -7,6 +7,15 @@ import '../../../public/assets/styles/global.css';
 
 const allProjects = [
   {
+    title: 'GLADWILL Trading Corporation',
+    description:
+      'GLADWILL Trading Corporation is a corporate website for a supplier of packaging equipment and industrial solutions that support manufacturing operations, improve productivity, and help businesses grow. The site features a bold hero section with a gradient "Modern Manufacturing" headline and an image carousel showcasing machinery such as filling equipment, dropdown navigation for Products and Industries We Serve, quick-access highlights for packaging equipment, manufacturing industries, the equipment inquiry process, and why to partner with GLADWILL, plus About Us, Why Choose Us, and Contact pages with a request-a-quote flow for lead generation.',
+    tech: ['Node js', 'React js', 'Tanstack', 'Tailwind css'],
+    image: '/assets/images/gladwill.png',
+    type: 'web',
+    link: 'https://www.gladwilltrading.com/',
+  },
+  {
     title: 'TazkiScans',
     description:
       'TazkiScans is an all-in-one entertainment platform for discovering manhwa, manga, anime, movies, and TV series. The site features a cinematic featured carousel with ratings, release year, genre tags, and quick access to details, dedicated sections for Manhwa/Manga, Anime, Movies, and Series, a Browse page for exploring titles, a personal Library, a global search across manhwa, artists, anime, movies, and TV, a light/dark theme toggle, and user accounts.',
