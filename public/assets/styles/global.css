@@ -93,7 +93,29 @@ html.dark body {
 .intro-greeting { left: 8%; bottom: 19%; }
 .intro-identity { right: 8%; bottom: 23%; text-align: right; }
 .intro-invite { inset-inline: 7%; bottom: 15%; text-align: center; }
-.intro-blend, [data-still="true"] .intro-viewport::after {
+.intro-blend::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #06b6d41a, transparent 65%);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .intro-track[data-still="false"] + #about > div {
+      animation: about-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}
+
+@keyframes about-reveal {
+  from { opacity: 0; translate: 0 32px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+[data-still="true"] .intro-viewport::after {
   background: linear-gradient(transparent 35%, var(--page-bg));
 }
 [data-still="true"] .intro-viewport::after {

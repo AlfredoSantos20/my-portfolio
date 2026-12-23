@@ -41,7 +41,7 @@ export default function CinematicScrollExperience() {
           { opacity: 1, y: 0, scale: 1, ease: 'power1.out', duration: 0.07 }, start);
         story.to(selector, { opacity: 0, y: -14, duration: 0.06 }, exit);
       }
-      story.to('.intro-blend', { opacity: 1, duration: 0.07 }, 0.93);
+      story.to('.intro-blend', { opacity: 1, ease: 'sine.inOut', duration: 0.1 }, 0.9);
     }, track);
     return () => context.revert();
   }, [still]);
@@ -55,7 +55,7 @@ export default function CinematicScrollExperience() {
           <ScrollSequenceCanvas ref={canvas} tier={sequence.tiers[tier]} tierName={tier} poster={sequence.poster} />
         )}
         <HeroOverlay still={still} />
-        {!still && <div aria-hidden="true" className="intro-blend absolute inset-0 opacity-0" />}
+        {!still && <div aria-hidden="true" className="intro-blend bg-grid-light absolute inset-0 pointer-events-none opacity-0" />}
       </div>
     </section>
   );
