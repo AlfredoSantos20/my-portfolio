@@ -145,7 +145,6 @@ const MobileTechStack = () => {
 export default function Services() {
   return (
     <section
-      id="services"
       className="w-full"
       style={{
         minHeight: '100vh',

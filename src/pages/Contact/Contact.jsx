@@ -10,18 +10,12 @@ import {
 
 const Contact = () => {
   return (
-    <section id="contact" className="bg-gradient-to-b from-blue-50 via-white to-blue-50 dark:from-[#030B18] dark:via-[#030B18] dark:to-[#030B18] bg-grid-light py-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-      {/* Decorative background elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-cyan-200 dark:bg-[#06B6D4] rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-xl opacity-20 animate-blob"></div>
-        <div className="absolute bottom-20 right-10 w-72 h-72 bg-blue-200 dark:bg-[#3B82F6] rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-xl opacity-20 animate-blob animation-delay-2000"></div>
-      </div>
-
+    <section id="contact" data-stage="contact" aria-labelledby="contact-title" className="px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto relative z-10">
         <div className="text-center mb-12">
           <div className="inline-block mb-4">
-            <h2 className="text-5xl sm:text-6xl font-bold bg-gradient-to-r from-cyan-500 via-blue-500 to-cyan-500 dark:from-[#06B6D4] dark:via-[#3B82F6] dark:to-[#06B6D4] bg-clip-text text-transparent hover:from-cyan-400 hover:via-blue-400 hover:to-cyan-400 dark:hover:from-[#22D3EE] dark:hover:via-[#3B82F6] dark:hover:to-[#22D3EE] transition-all duration-500 animate-gradient font-['Poppins']">
-              Get In Touch
+            <h2 id="contact-title" className="font-semibold tracking-tight bg-gradient-to-r from-sky-200 via-indigo-300 to-violet-300 bg-clip-text text-transparent">
+              Contact Me
             </h2>
             <div className="h-1 w-24 bg-gradient-to-r from-cyan-500 to-blue-500 dark:from-[#06B6D4] dark:to-[#3B82F6] mx-auto mt-3 rounded-full"></div>
           </div>
@@ -32,7 +26,7 @@ const Contact = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
           {/* Left Column */}
-          <div data-aos="slide-right" className="space-y-5 text-sm">
+          <div className="space-y-5 text-sm">
             {[
               {
                 icon: <FaEnvelope size={16} />,
@@ -53,8 +47,10 @@ const Contact = () => {
               <div key={idx} className="flex items-start space-x-3 p-4 bg-white dark:bg-[#06101E] rounded-xl shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100 hover:border-cyan-200 dark:border-[#183653] dark:hover:border-[#06B6D4] dark:hover:bg-[#0A1728]">
                 <div className="bg-gradient-to-br from-cyan-400 to-blue-500 dark:from-[#06B6D4] dark:to-[#3B82F6] text-white p-3 rounded-lg shadow-md shadow-cyan-500/30">{item.icon}</div>
                 <div>
-                  <h4 className="font-semibold text-gray-800 dark:text-[#F8FAFC] font-['Poppins']">{item.label}</h4>
-                  <p className="text-gray-700 dark:text-[#A8B5C7] text-xs sm:text-sm font-['Poppins']">{item.value}</p>
+                  <h3 className="font-semibold text-gray-800 dark:text-[#F8FAFC] font-['Poppins']">{item.label}</h3>
+                  <p className="text-gray-700 dark:text-[#A8B5C7] text-xs sm:text-sm font-['Poppins']">{item.label === 'Location' ? item.value : (
+                    <a className="break-all underline" href={(item.label === 'Email' ? 'mailto:' : 'tel:') + item.value}>{item.value}</a>
+                  )}</p>
                   {/* Insert map after Location */}
                   {item.label === 'Location' && (
                     <div className="mt-4">
@@ -93,7 +89,7 @@ const Contact = () => {
                   LinkedIn
                 </a>
                 <a
-                  href=""
+                  href={import.meta.env.VITE_GITHUB_URL || 'https://github.com/AlfredoSantos20'}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="border-2 border-cyan-500 dark:border-[#06B6D4] text-cyan-600 dark:text-[#06B6D4] hover:bg-gradient-to-r hover:from-cyan-500 hover:to-blue-500 dark:hover:from-[#06B6D4] dark:hover:to-[#3B82F6] hover:text-white hover:border-transparent px-4 py-2 text-sm rounded-lg font-medium flex items-center shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 font-['Poppins']"
@@ -106,17 +102,23 @@ const Contact = () => {
           </div>
 
           {/* Right Column - Message Form */}
-          <div data-aos="slide-left" className="bg-gradient-to-br from-white to-cyan-50 dark:from-[#06101E] dark:to-[#030B18] rounded-xl shadow-lg p-5 sm:p-6 text-sm border border-cyan-100 dark:border-[#183653] hover:shadow-xl transition-all duration-300">
+          <div className="bg-gradient-to-br from-white to-cyan-50 dark:from-[#06101E] dark:to-[#030B18] rounded-xl shadow-lg p-5 sm:p-6 text-sm border border-cyan-100 dark:border-[#183653] hover:shadow-xl transition-all duration-300">
             <h3 className="text-xl font-semibold mb-5 text-gray-800 dark:text-[#F8FAFC] font-['Poppins']">Send a Message</h3>
-            <form className="space-y-4">
+            <form onSubmit={(event) => {
+              event.preventDefault();
+              const data = new FormData(event.currentTarget);
+              const body = data.get('Message') + '\n\n' + data.get('Name') + '\n' + data.get('Email');
+              window.location.href = 'mailto:alfredosantos0022@gmail.com?subject=' +
+                encodeURIComponent(data.get('Subject')) + '&body=' + encodeURIComponent(body);
+            }} className="space-y-4">
               {[
                 { label: 'Name', type: 'text', placeholder: 'Your name' },
                 { label: 'Email', type: 'email', placeholder: 'Your email address' },
                 { label: 'Subject', type: 'text', placeholder: 'Subject' },
               ].map((field, idx) => (
                 <div key={idx}>
-                  <label className="block text-xs font-medium text-gray-700 dark:text-[#A8B5C7] mb-1 font-['Poppins']">{field.label}</label>
-                  <input
+                  <label htmlFor={field.label} className="block text-xs font-medium text-gray-700 dark:text-[#A8B5C7] mb-1 font-['Poppins']">{field.label}</label>
+                  <input required id={field.label} name={field.label}
                     type={field.type}
                     placeholder={field.placeholder}
                     className="w-full p-3 border-2 border-gray-200 dark:border-[#183653] rounded-lg bg-white dark:bg-[#030B18] dark:text-[#F8FAFC] text-sm focus:border-cyan-400 dark:focus:border-[#06B6D4] focus:ring-2 focus:ring-cyan-400/20 dark:focus:ring-[#06B6D4]/20 transition-all duration-300 font-['Poppins']"
@@ -125,8 +127,8 @@ const Contact = () => {
               ))}
 
               <div>
-                <label className="block text-xs font-medium text-gray-700 dark:text-[#A8B5C7] mb-1 font-['Poppins']">Message</label>
-                <textarea
+                <label htmlFor="Message" className="block text-xs font-medium text-gray-700 dark:text-[#A8B5C7] mb-1 font-['Poppins']">Message</label>
+                <textarea required id="Message" name="Message"
                   rows="4"
                   placeholder="Your message"
                   className="w-full p-3 border-2 border-gray-200 dark:border-[#183653] rounded-lg bg-white dark:bg-[#030B18] dark:text-[#F8FAFC] resize-none text-sm focus:border-cyan-400 dark:focus:border-[#06B6D4] focus:ring-2 focus:ring-cyan-400/20 dark:focus:ring-[#06B6D4]/20 transition-all duration-300 font-['Poppins']"
@@ -138,7 +140,7 @@ const Contact = () => {
                 className="w-full mt-4 bg-gradient-to-r from-cyan-400 to-blue-500 dark:from-[#06B6D4] dark:to-[#3B82F6] text-white py-3 rounded-lg font-semibold flex justify-center items-center gap-2 text-sm shadow-lg shadow-cyan-500/30 hover:shadow-xl hover:shadow-cyan-500/40 hover:scale-105 transition-all duration-300 font-['Poppins']"
               >
                 <FaPaperPlane />
-                Send Message
+                Open email app
               </button>
             </form>
           </div>

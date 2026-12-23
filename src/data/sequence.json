@@ -1,0 +1,26 @@
+{
+  "source": "Camera_moving_through_digital_en…_a04c714a.mp4",
+  "aspect": 1.7777777777777777,
+  "tiers": {
+    "desktop": {
+      "path": "/assets/sequence/desktop/frame_",
+      "ext": ".webp",
+      "pad": 4,
+      "count": 192,
+      "width": 1280,
+      "height": 720,
+      "bytes": 7301950
+    },
+    "mobile": {
+      "path": "/assets/sequence/mobile/frame_",
+      "ext": ".webp",
+      "pad": 4,
+      "count": 192,
+      "width": 576,
+      "height": 720,
+      "bytes": 3549736
+    }
+  },
+  "poster": "/assets/sequence/poster.webp",
+  "finale": "/assets/sequence/finale.webp"
+}

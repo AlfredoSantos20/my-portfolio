@@ -1,19 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/assets/images/mylogs.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="Alfredo Santos" />
-    <link href="/src/assets/styles/global.css" rel="stylesheet">
     <title>Alfredo Santos</title>
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="manifest" href="/site.webmanifest">
 
-    <meta name="author" content="Alfredo Santos" />
     <meta name="description" content="Welcome to my portfolio website. I'm Alfredo Santos, a passionate Full Stack Developer." />
+    <meta name="theme-color" content="#02040b" />
+    <link rel="canonical" href="https://alfredo-santos.vercel.app/" />
+    <!-- First frame of the scroll-driven 3D sequence: paint it as early as possible -->
+    <link rel="preload" as="image" href="/assets/sequence/poster.webp" type="image/webp" fetchpriority="high" />
 
    
     <meta property="og:title" content="Alfredo Santos | Full Stack Developer" />
@@ -21,13 +23,12 @@
     <meta property="og:image" content="https://alfredo-santos.vercel.app/me2.jpg" />
     <meta property="og:url" content="https://alfredo-santos.vercel.app/" />
     <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Alfredo Santos | Full Stack Developer" />
+    <meta name="twitter:description" content="Explore my portfolio showcasing full stack web development projects and skills." />
+    <meta name="twitter:image" content="https://alfredo-santos.vercel.app/me2.jpg" />
   </head>
   <body>
-    <script>
-      if (localStorage.getItem('theme') === 'dark') {
-        document.documentElement.classList.add('dark');
-      }
-    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -1,214 +1,147 @@
 import React, { useEffect, useState } from 'react';
 import {
   FaHome,
+  FaUser,
   FaProjectDiagram,
-  FaServicestack,
   FaEnvelope,
   FaFacebookF,
   FaLinkedinIn,
   FaGithub,
   FaInstagram,
-  FaMoon,
-  FaSun,
+  FaCode,
 } from 'react-icons/fa';
-import { motion } from 'framer-motion';
-import { useTheme } from '../../context/ThemeContext.jsx';
+
+
+/**
+ * `href` is where the link goes; `sections` are the page anchors (in document order)
+ * that should highlight it.
+ */
+const NAV_ITEMS = [
+  { key: 'home', label: 'Home', href: '#home', sections: ['home'], icon: FaHome },
+  { key: 'about', label: 'About', href: '#about', sections: ['about'], icon: FaUser },
+  { key: 'skills', label: 'Skills', href: '#skills', sections: ['skills', 'services'], icon: FaCode },
+  { key: 'projects', label: 'Projects', href: '#work', sections: ['work', 'projects', 'github'], icon: FaProjectDiagram },
+  { key: 'contact', label: 'Contact Me', mobileLabel: 'Contact', href: '#contact', sections: ['next', 'contact'], icon: FaEnvelope },
+];
+
+const SECTION_ORDER = NAV_ITEMS.map(item => item.href.slice(1));
+const navKeyFor = (sectionId) => NAV_ITEMS.find((item) => item.sections.includes(sectionId))?.key ?? '';
 
 const Navbar = () => {
-  const { isDark, toggleTheme } = useTheme();
-  const [scrollWidth, setScrollWidth] = useState(0);
-  const [activeSection, setActiveSection] = useState('');
-  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      setScrolled(scrollTop > 100);
+    let raf = 0;
 
-      const docHeight =
-        document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolledPercent = (scrollTop / docHeight) * 100;
-      setScrollWidth(scrolledPercent);
+    // The section whose anchor most recently passed 40% of the viewport is "current".
+    const update = () => {
+      raf = 0;
+
+      const line = window.innerHeight * 0.4;
+      let current = 'home';
+      for (const id of SECTION_ORDER) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      setActiveSection(navKeyFor(current));
     };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { threshold: 0.5 }
-    );
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
 
-    const sections = document.querySelectorAll('section[id]');
-    sections.forEach((section) => observer.observe(section));
-
-    window.addEventListener('scroll', handleScroll);
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      sections.forEach((section) => observer.unobserve(section));
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
     };
   }, []);
 
-  const linkClass = (id) =>
-    `font-bold transition font-['Poppins'] ${
-      activeSection === id
-        ? 'text-cyan-500 dark:text-[#06B6D4]'
+  const linkClass = (key) =>
+    `relative font-semibold transition font-['Poppins'] after:absolute after:-bottom-1.5 after:left-0 after:h-[2px] after:rounded-full after:bg-gradient-to-r after:from-cyan-400 after:to-violet-500 after:transition-all after:duration-300 ${
+      activeSection === key
+        ? 'text-cyan-600 dark:text-[#67E8F9] after:w-full'
+        : 'text-gray-600 hover:text-cyan-500 dark:text-[#A8B5C7] dark:hover:text-[#22D3EE] after:w-0 hover:after:w-full'
+    }`;
+
+  const mobileLinkClass = (key) =>
+    `flex flex-col items-center justify-center text-[11px] font-medium gap-1 flex-1 min-w-0 py-2 rounded-xl transition duration-300 font-['Poppins'] ${
+      activeSection === key
+        ? 'bg-cyan-100 text-cyan-600 shadow-sm dark:bg-[#0A1728] dark:text-[#67E8F9]'
         : 'text-gray-600 hover:text-cyan-400 dark:text-[#A8B5C7] dark:hover:text-[#22D3EE]'
     }`;
 
-  const mobileLinkClass = (id) =>
-    `flex flex-col items-center justify-center text-[11px] font-medium gap-1 px-4 py-2 rounded-xl transition duration-300 font-['Poppins'] ${
-      activeSection === id
-        ? 'bg-cyan-100 text-cyan-500 shadow-sm dark:bg-[#0A1728] dark:text-[#06B6D4]'
-        : 'text-gray-600 hover:text-cyan-400 dark:text-[#A8B5C7] dark:hover:text-[#22D3EE]'
-    }`;
-
-  const githubURL = import.meta.env.VITE_GITHUB_URL;
+  const githubURL = import.meta.env.VITE_GITHUB_URL || 'https://github.com/AlfredoSantos20';
   const facebookURL = import.meta.env.VITE_FACEBOOK_URL;
   const instagramURL = import.meta.env.VITE_INSTAGRAM_URL;
   const linkedinURL = import.meta.env.VITE_LINKEDIN_URL;
 
+  const socials = [
+    { href: githubURL, label: 'GitHub', icon: <FaGithub size={18} /> },
+    { href: facebookURL, label: 'Facebook', icon: <FaFacebookF size={18} /> },
+    { href: instagramURL, label: 'Instagram', icon: <FaInstagram size={20} /> },
+    { href: linkedinURL, label: 'LinkedIn', icon: <FaLinkedinIn size={18} /> },
+  ].filter((social) => social.href);
+
+
+
   return (
     <>
-      {/* Progress bar */}
-      <div
-        className="fixed top-0 left-0 w-full h-1 bg-cyan-400 dark:bg-[#06B6D4] transition-all duration-75 z-[60]"
-        style={{ width: `${scrollWidth}%` }}
-      />
-
       {/* Desktop Navbar */}
-      <motion.div
-        data-aos="fade-down"
-        animate={{
-          y: scrolled ? 16 : 0,
-          width: scrolled ? '65%' : '100%',
-          borderRadius: scrolled ? '9999px' : '0px',
-          boxShadow: scrolled
-            ? '0 10px 30px rgba(0,0,0,0.1)'
-            : 'none',
-        }}
-        transition={{ type: 'spring', stiffness: 200, damping: 30 }}
-        className="hidden md:flex fixed top-0 left-1/2 transform -translate-x-1/2 z-50 items-center justify-center px-8 py-4 bg-blue-50/40 backdrop-blur-lg w-full max-w-[850px] border-b border-gray-200/50 dark:bg-[#071321]/90 dark:border-[#183653]"
+      <header data-intro={activeSection === 'home'}
+        className="hidden md:flex fixed top-3 rounded-full left-1/2 transform -translate-x-1/2 z-50 items-center justify-center px-3 py-2 bg-blue-50/60 backdrop-blur-lg w-[96%] max-w-[920px] border border-gray-200/50 dark:bg-[#060d1f]/75 dark:border-white/10"
       >
-       <div className="flex flex-wrap items-center justify-between w-full px-4 sm:px-6 gap-4 sm:gap-6 max-w-[850px] mx-auto">
-          <div className="flex-shrink-0">
-            <img
-              src="/assets/images/mylogs.png"
-              alt="Logo"
-              className="w-12 h-12 rounded-full object-cover"
-            />
-          </div>
+        <div className="flex items-center justify-between w-full px-2 gap-2 max-w-[920px] mx-auto">
+          <a href="#home" className="flex-shrink-0" aria-label="Alfredo Santos — back to top">
+            <img src="/assets/images/mylogs.png" alt="" className="w-11 h-11 rounded-full object-cover" />
+          </a>
 
-          <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
-            <a href="#home" className={linkClass('home')}>
-              Home
-            </a>
-            <a href="#projects" className={linkClass('projects')}>
-              Projects
-            </a>
-            <a href="#services" className={linkClass('services')}>
-              Services
-            </a>
-            <a href="#contact" className={linkClass('contact')}>
-              Contact Me
-            </a>
-          </div>
+          <nav aria-label="Primary" className="flex items-center justify-center gap-3 lg:gap-7 text-[15px]">
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.key}
+                href={item.href}
+                className={linkClass(item.key)}
+                aria-current={activeSection === item.key ? 'location' : undefined}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
 
-          <div className="flex items-center gap-3 text-gray-600 dark:text-[#A8B5C7] flex-wrap justify-center">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="p-2 rounded-full hover:text-[#06B6D4] dark:hover:text-[#22D3EE] hover:bg-cyan-50 dark:hover:bg-[#0A1728] transition-colors cursor-pointer"
-            >
-              {isDark ? <FaSun size={18} /> : <FaMoon size={18} />}
-            </button>
-            <a
-              href={"https://github.com/AlfredoSantos20"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-cyan-500 dark:hover:text-[#22D3EE] cursor-pointer"
-            >
-              <FaGithub size={18} />
-            </a>
-            <a
-              href={facebookURL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-cyan-500 dark:hover:text-[#22D3EE] cursor-pointer"
-            >
-              <FaFacebookF size={18} />
-            </a>
-            <a
-              href={instagramURL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-cyan-500 dark:hover:text-[#22D3EE] cursor-pointer"
-            >
-              <FaInstagram size={20} />
-            </a>
-            <a
-              href={linkedinURL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-cyan-500 dark:hover:text-[#22D3EE] cursor-pointer"
-            >
-              <FaLinkedinIn size={18} />
-            </a>
+          <div className="flex items-center gap-1 text-gray-600 dark:text-[#A8B5C7]">
+            {socials.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${social.label} (opens in a new tab)`}
+                className="p-2 rounded-full hover:text-cyan-500 dark:hover:text-[#22D3EE] hover:bg-cyan-50 dark:hover:bg-white/5 transition-colors cursor-pointer"
+              >
+                {social.icon}
+              </a>
+            ))}
           </div>
         </div>
-      </motion.div>
+      </header>
 
       {/* Mobile Navbar */}
-      <div
-        data-aos="fade-down"
-        className="fixed bottom-4 left-1/2 -translate-x-1/2 w-[92%] bg-blue-50/30 backdrop-blur-md shadow-xl border border-gray-200 rounded-2xl flex justify-around items-center py-3 px-2 md:hidden z-50 dark:bg-[#071321]/90 dark:border-[#183653]"
+      <nav
+        data-intro={activeSection === 'home'}
+        aria-label="Primary"
+        className="fixed bottom-4 left-1/2 -translate-x-1/2 w-[94%] max-w-md bg-blue-50/80 backdrop-blur-md shadow-xl border border-gray-200 rounded-2xl flex justify-around items-center py-2.5 px-1 md:hidden z-50 dark:bg-[#060d1f]/90 dark:border-white/10"
       >
-        <a
-          href="#home"
-          onClick={() => setActiveSection('home')}
-          className={mobileLinkClass('home')}
-        >
-          <FaHome size={20} />
-          Home
-        </a>
-        <a
-          href="#projects"
-          onClick={() => setActiveSection('projects')}
-          className={mobileLinkClass('projects')}
-        >
-          <FaProjectDiagram size={20} />
-          Projects
-        </a>
-        <button
-          type="button"
-          onClick={toggleTheme}
-          aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-          className="flex flex-col items-center justify-center text-[11px] font-medium gap-1 px-3 py-2 rounded-xl transition duration-300 font-['Poppins'] text-gray-600 hover:text-cyan-400 dark:text-[#A8B5C7] dark:hover:text-[#22D3EE]"
-        >
-          {isDark ? <FaSun size={20} /> : <FaMoon size={20} />}
-          Theme
-        </button>
-        <a
-          href="#services"
-          onClick={() => setActiveSection('services')}
-          className={mobileLinkClass('services')}
-        >
-          <FaServicestack size={20} />
-          Services
-        </a>
-        <a
-          href="#contact"
-          onClick={() => setActiveSection('contact')}
-          className={mobileLinkClass('contact')}
-        >
-          <FaEnvelope size={20} />
-          Contact
-        </a>
-      </div>
+        {NAV_ITEMS.map((item) => (
+          <a key={item.key} href={item.href} className={mobileLinkClass(item.key)} aria-current={activeSection === item.key ? 'location' : undefined}>
+            <item.icon size={18} aria-hidden="true" />
+            {item.mobileLabel ?? item.label}
+          </a>
+        ))}
+      </nav>
     </>
   );
 };
